@@ -1,0 +1,1085 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Mengunci viewport agar pas di layar HP & anti-geser -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SmartSystem ID - Solusi Digital Core Bisnis</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #38bdf8;
+      --primary-hover: #0ea5e9;
+      --dark: #0f172a;
+      --dark-deep: #020617;
+      --gray-text: #64748b;
+      --light-bg: #f8fafc;
+      --border-color: #e2e8f0;
+      
+      --section-padding: clamp(50px, 7vw, 100px);
+      --h1-size: clamp(2rem, 4.5vw, 3.2rem);
+      --h2-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    }
+
+    /* PENGUNCI ELEMEN & SMOOTH SCROLL */
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-bg);
+      color: #1e293b;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .container {
+      width: 100%;
+      padding-left: clamp(15px, 5vw, 30px);
+      padding-right: clamp(15px, 5vw, 30px);
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    /* Header & Navigasi */
+    header {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+    }
+
+    .logo {
+      font-size: clamp(1.2rem, 3vw, 1.5rem);
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    /* Tampilan Menu Desktop (PC) */
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #cbd5e1;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+    }
+
+    /* Tombol Hamburger tersembunyi di PC */
+    .menu-btn {
+      display: none;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+      z-index: 1001;
+      transition: transform 0.3s ease;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: radial-gradient(circle at top right, #1e293b, #0f172a);
+      color: white;
+      padding: calc(var(--section-padding) + 20px) 0 var(--section-padding) 0;
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .hero h1 {
+      font-size: var(--h1-size);
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #ffffff 50%, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      margin-bottom: 30px;
+      color: #94a3b8;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--primary);
+      color: var(--dark-deep);
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: var(--primary-hover);
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.5);
+      color: white;
+    }
+
+    .btn-wa {
+      background: #25D366;
+      color: white;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.3);
+    }
+    
+    .btn-wa:hover {
+      background: #20ba5a;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+      color: white;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 30px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 20px;
+      color: var(--primary);
+      font-size: 1.25rem;
+    }
+
+    .hero-card ul {
+      list-style: none;
+    }
+
+    .hero-card ul li {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .hero-card ul li i {
+      color: var(--primary);
+    }
+
+    /* Section Utama */
+    section {
+      padding: var(--section-padding) 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 50px auto;
+    }
+
+    .section-title h2 {
+      font-size: var(--h2-size);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: var(--gray-text);
+      font-size: 0.95rem;
+    }
+
+    /* About Section */
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-text p {
+      color: #475569;
+      margin-bottom: 15px;
+    }
+
+    .about-box {
+      background: var(--light-bg);
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .about-box h3 {
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+
+    .about-box .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .about-box .feature-item i {
+      color: #0284c7;
+    }
+
+    /* Services Grid - Fokus 3 Elemen Utama + Web Dev */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+      gap: 25px;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: 16px;
+      padding: 35px 25px;
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+    }
+
+    .service-icon {
+      width: 50px;
+      height: 50px;
+      background: var(--light-bg);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--primary-hover);
+      font-size: 1.4rem;
+    }
+
+    .service-card h3 {
+      margin-bottom: 12px;
+      color: var(--dark);
+      font-size: 1.25rem;
+    }
+
+    .service-card p {
+      color: var(--gray-text);
+      font-size: 0.95rem;
+    }
+
+    .service-card ul {
+      list-style: none;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px dashed var(--border-color);
+    }
+
+    .service-card ul li {
+      font-size: 0.88rem;
+      color: #475569;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-card ul li i {
+      color: #10b981;
+      font-size: 0.8rem;
+    }
+
+    /* Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+      gap: 25px;
+    }
+
+    .price-card {
+      background: white;
+      padding: 40px 30px;
+      border-radius: 20px;
+      text-align: center;
+      border: 1px solid var(--border-color);
+      position: relative;
+    }
+
+    .price-card.popular {
+      border: 2px solid var(--primary);
+      box-shadow: 0 15px 20px -5px rgba(56, 189, 248, 0.1);
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: var(--dark-deep);
+      padding: 2px 14px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin: 15px 0;
+    }
+
+    .price-card p {
+      color: var(--gray-text);
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+
+    .price-btn {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      color: var(--primary-hover);
+      font-weight: 600;
+    }
+
+    .price-card.popular .price-btn, .price-btn:hover {
+      background: var(--primary);
+      color: var(--dark-deep);
+    }
+
+    /* ==========================================
+       MODUL REKENING, WALLET & COPY SYSTEM
+       ========================================== */
+    .payment-section {
+      background: white;
+    }
+
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 25px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .payment-card {
+      background: var(--light-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 30px 25px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .payment-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 6px;
+      height: 100%;
+    }
+
+    .card-seabank::before { background: #ff5722; }
+    .card-dana::before { background: #118eea; }
+
+    .payment-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .bank-name {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .bank-name.seabank { color: #ff5722; }
+    .bank-name.dana { color: #118eea; }
+
+    .payment-body {
+      margin-bottom: 20px;
+    }
+
+    .acc-label {
+      font-size: 0.8rem;
+      color: var(--gray-text);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .acc-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .copy-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .acc-number {
+      font-family: monospace;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0.5px;
+    }
+
+    .copy-action-btn {
+      background: none;
+      border: none;
+      color: var(--primary-hover);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+
+    .copy-action-btn:hover {
+      color: var(--dark);
+    }
+
+    /* Notifikasi Berhasil Salin Pop-up Mini */
+    .toast-alert {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      z-index: 1002;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .toast-alert.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Blok Instruksi Bukti Transfer */
+    .transfer-instruction {
+      max-width: 900px;
+      margin: 35px auto 0 auto;
+      background: #f0fdf4;
+      border: 1px dashed #bbf7d0;
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+    }
+
+    .transfer-instruction h4 {
+      color: #166534;
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .transfer-instruction p {
+      color: #1e3a1e;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    /* Testimonial */
+    .testimonial {
+      background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+      color: white;
+    }
+
+    .testimonial-box {
+      max-width: 700px;
+      margin: auto;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 40px 25px;
+      border-radius: 20px;
+    }
+
+    .testimonial-box i {
+      font-size: 2rem;
+      color: rgba(56, 189, 248, 0.2);
+      margin-bottom: 15px;
+    }
+
+    .testimonial-box p {
+      font-size: clamp(1rem, 2vw, 1.15rem);
+      font-style: italic;
+      color: #e2e8f0;
+      margin-bottom: 20px;
+    }
+
+    /* Kontak */
+    .contact-box {
+      background: white;
+      padding: 40px 25px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
+      text-align: center;
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .contact-info {
+      margin-bottom: 25px;
+    }
+
+    .contact-info p {
+      margin-bottom: 12px;
+      color: #475569;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .contact-info p i {
+      color: var(--primary-hover);
+    }
+
+    footer {
+      background: var(--dark-deep);
+      color: #64748b;
+      text-align: center;
+      padding: 25px 15px;
+      font-size: 0.85rem;
+    }
+
+    /* ==========================================
+       TOMBOL INTERAKTIF MENGAMBANG (FLOATING BTN)
+       ========================================== */
+    .floating-actions {
+      position: fixed;
+      bottom: 25px;
+      right: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .wa-float {
+      width: 50px;
+      height: 50px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 26px;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    }
+
+    .wa-float:hover {
+      transform: scale(1.1);
+      background: #20ba5a;
+    }
+
+    .top-float {
+      width: 50px;
+      height: 50px;
+      background: var(--dark);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .top-float.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .top-float:hover {
+      background: var(--primary);
+      color: var(--dark-deep);
+    }
+
+    /* ==========================================
+       MEDIA QUERIES - RESPONSIVE SYSTEM
+       ========================================== */
+    @media (max-width: 992px) {
+      .hero-content, .about-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        background: rgba(15, 23, 42, 0.98);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        width: 100%;
+        height: 100vh;
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px;
+        gap: 25px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .nav-links a {
+        font-size: 1.2rem;
+        width: 100%;
+        text-align: center;
+        padding: 8px 0;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">SmartSystem ID</div>
+      <div class="nav-links" id="navLinks">
+        <a href="#home" class="nav-item">Home</a>
+        <a href="#about" class="nav-item">Tentang</a>
+        <a href="#systems" class="nav-item">Layanan Sistem</a>
+        <a href="#pricing" class="nav-item">Paket Investasi</a>
+        <a href="#payment" class="nav-item">Pembayaran</a>
+        <a href="#contact" class="nav-item">Kontak</a>
+      </div>
+      <div class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></div>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <div>
+      <h1>Infrastruktur Digital Core & Pembuatan Website</h1>
+      <p>
+        SmartSystem ID menyediakan ekosistem terintegrasi untuk mengendalikan 
+        transaksi, manajemen logistik gudang, otomatisasi akuntansi, serta pembuatan website kustom berkecepatan tinggi.
+      </p>
+      <a href="https://wa.me/6285328736706" class="btn" target="_blank">
+        <i class="fab fa-whatsapp"></i> Hubungi WhatsApp
+      </a>
+    </div>
+
+    <div class="hero-card">
+      <h3>Ekosistem Digital Kami</h3>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> Sistem POS Kasir Modern</li>
+        <li><i class="fas fa-check-circle"></i> Inventory & Manajemen Gudang</li>
+        <li><i class="fas fa-check-circle"></i> Accounting & Laporan Finansial</li>
+        <li><i class="fas fa-check-circle"></i> Jasa Pembuatan Website Kustom</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>Tentang Kami</h2>
+      <p>Fokus membangun pilar operasional digital terbaik untuk bisnis Indonesia</p>
+    </div>
+    
+    <div class="about-content">
+      <div class="about-text">
+        <p><strong>SmartSystem ID</strong> berdedikasi menciptakan sistem arsitektur web yang solid untuk mengotomatisasi proses bisnis krusial tanpa birokrasi data yang rumit.</p>
+        <p>Dengan integrasi teknologi mutakhir, kami memastikan operasional garda depan terhubung instan dengan ketersediaan stok gudang, rekapitulasi finansial, serta profil representasi digital website Anda secara real-time.</p>
+      </div>
+
+      <div class="about-box">
+        <h3>Keunggulan Sistem Inti</h3>
+        <div class="feature-item"><i class="fas fa-bolt"></i> &nbsp;Sistem Ultra Cepat & Ringan</div>
+        <div class="feature-item"><i class="fas fa-lock"></i> &nbsp;Sinkronisasi Data yang Stabil</div>
+        <div class="feature-item"><i class="fas fa-mobile-alt"></i> &nbsp;Desain Responsif Terkunci di Layar HP</div>
+        <div class="feature-item"><i class="fas fa-cloud"></i> &nbsp;Keamanan Database Berlapis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="systems" style="background: var(--light-bg);">
+  <div class="container">
+    <div class="section-title">
+      <h2>Layanan Sistem & Pengembangan</h2>
+      <p>Integrasi fungsional menyeluruh dari backend core bisnis hingga frontend profil publik</p>
+    </div>
+    
+    <div class="services-grid">
+      <!-- SISTEM 1 -->
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-cash-register"></i></div>
+        <h3>Sistem POS Kasir Modern</h3>
+        <p>Aplikasi point-of-sale responsif dengan pemindaian barcode instan, pembuatan invoice digital, manajemen antrean kilat, serta integrasi printer thermal.</p>
+      </div>
+
+      <!-- SISTEM 2 -->
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-boxes-stacked"></i></div>
+        <h3>Inventory & Manajemen Gudang</h3>
+        <p>Pantau sirkulasi barang masuk-keluar multispesifikasi secara real-time. Dilengkapi algoritma deteksi batas minimum stok untuk mencegah kehabisan suplai.</p>
+      </div>
+
+      <!-- SISTEM 3 -->
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-calculator"></i></div>
+        <h3>Accounting & Laporan Finansial</h3>
+        <p>Otomatisasi penyusunan neraca saldo, grafik laba rugi, dan rekapitulasi kas masuk-keluar secara akurat berdasarkan rekaman data harian.</p>
+      </div>
+
+      <!-- TAMBAHAN: PEMBUATAN WEBSITE -->
+      <div class="service-card" style="border-top: 3px solid var(--primary);">
+        <div class="service-icon"><i class="fas fa-globe"></i></div>
+        <h3>Pembuatan Website Kustom</h3>
+        <p>Pengembangan situs web interaktif performa tinggi berbasis kode murni modern untuk menaikkan kredibilitas bisnis Anda di internet.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> <strong>Landing Page & Company Profile:</strong> Representasi bisnis eksklusif.</li>
+          <li><i class="fas fa-check"></i> <strong>Katalog Produk Digital (TOGA):</strong> Display produk interaktif, rapi & cepat.</li>
+          <li><i class="fas fa-check"></i> <strong>Web Aplikasi/Utilitas Khusus:</strong> Kalkulator kustom, generator sekuritas, dll.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" style="background: white;">
+  <div class="container">
+    <div class="section-title">
+      <h2>Paket Investasi</h2>
+      <p>Satu harga transparan untuk ekosistem sistem digital terintegrasi penuh</p>
+    </div>
+    
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Website / POS Only</h3>
+        <div class="price">Rp1,5jt</div>
+        <p>Fokus pada satu modul utama: Pilihan pembuatan Website Kustom premium ATAU Sistem Kasir Pen penjualan terisolasi.</p>
+        <a href="#payment" class="price-btn">Pilih Paket</a>
+      </div>
+
+      <div class="price-card popular">
+        <div class="popular-badge">Sistem Terintegrasi</div>
+        <h3>Full Core System</h3>
+        <div class="price">Rp3,5jt</div>
+        <p>Akses total penggabungan otomatis POS Kasir, Alur Gudang Stok, serta Laporan Akuntansi Finansial.</p>
+        <a href="#payment" class="price-btn">Pilih Paket</a>
+      </div>
+
+      <div class="price-card">
+        <h3>Custom Scale</h3>
+        <div class="price">Custom</div>
+        <p>Skalabilitas khusus untuk perluasan integrasi web multi-cabang dengan volume basis data besar.</p>
+        <a href="#payment" class="price-btn">Konsultasi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================
+     MODUL INTERAKTIF: METODE PEMBAYARAN
+     ========================================== */ -->
+<section id="payment" class="payment-section" style="background: var(--light-bg);">
+  <div class="container">
+    <div class="section-title">
+      <h2>Metode Pembayaran</h2>
+      <p>Silakan gunakan opsi rekening atau e-wallet resmi di bawah ini. Klik salin untuk menyalin nomor tujuan secara instan.</p>
+    </div>
+
+    <div class="payment-grid">
+      <!-- Opsi 1: SeaBank -->
+      <div class="payment-card card-seabank">
+        <div class="payment-header">
+          <div class="bank-name seabank">SeaBank</div>
+          <i class="fas fa-credit-card" style="color: #ff5722; font-size: 1.5rem;"></i>
+        </div>
+        <div class="payment-body">
+          <div class="acc-label">Nama Pemilik Rekening</div>
+          <div class="acc-name">Nelsen Niko</div>
+          <div class="acc-label">Nomor Rekening</div>
+          <div class="copy-box">
+            <span class="acc-number" id="numSeaBank">901780894775</span>
+            <button class="copy-action-btn" onclick="copyData('numSeaBank')">
+              <i class="far fa-copy"></i> Copy
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opsi 2: DANA -->
+      <div class="payment-card card-dana">
+        <div class="payment-header">
+          <div class="bank-name dana">DANA</div>
+          <i class="fas fa-wallet" style="color: #118eea; font-size: 1.5rem;"></i>
+        </div>
+        <div class="payment-body">
+          <div class="acc-label">Nama Akun</div>
+          <div class="acc-name">Nelsen Niko</div>
+          <div class="acc-label">Nomor E-Wallet</div>
+          <div class="copy-box">
+            <span class="acc-number" id="numDana">085328736706</span>
+            <button class="copy-action-btn" onclick="copyData('numDana')">
+              <i class="far fa-copy"></i> Copy
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alur Konfirmasi Pembayaran -->
+    <div class="transfer-instruction">
+      <h4><i class="fas fa-info-circle"></i> Sudah Melakukan Pembayaran?</h4>
+      <p>Simpan tanda terima transaksi Anda, lalu klik tombol di bawah ini untuk mengirim bukti pembayaran langsung ke WhatsApp Admin agar sistem segera diaktifkan.</p>
+      <a href="https://wa.me/6285328736706?text=Halo%20Admin%20SmartSystem%20ID%2C%20saya%20ingin%20mengirimkan%20bukti%20pembayaran%20sistem%20saya." class="btn btn-wa" target="_blank">
+        <i class="fas fa-paper-plane"></i> Kirim Bukti Pembayaran ke WA
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="testimonial">
+  <div class="container">
+    <div class="section-title">
+      <h2 style="color:white;">Testimoni</h2>
+      <p style="color:#94a3b8;">Bukti nyata transformasi efisiensi struktural operasional</p>
+    </div>
+    <div class="testimonial-box">
+      <i class="fas fa-quote-left"></i>
+      <p>“Sinergi otomatis antara modul kasir, pengelolaan stok gudang, pembukuan finansial, dan landing page performa tinggi dari SmartSystem ID memotong waktu kerja administrasi kami secara signifikan.”</p>
+      <strong>— Management Mitra Sejahtera, Pontianak</strong>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="background: white;">
+  <div class="container">
+    <div class="section-title">
+      <h2>Hubungi Kontak</h2>
+      <p>Mulai amankan infrastruktur digital core bisnis Anda hari ini.</p>
+    </div>
+    
+    <div class="contact-box">
+      <h3>SmartSystem ID</h3>
+      <div class="contact-info">
+        <p><i class="fas fa-map-marker-alt"></i> 8JW8+GVH, Anseng, Paloan, Kec. Sengah Temila, Kabupaten Landak, Kalimantan Barat 79356, Indonesia</p>
+        <p><i class="fas fa-phone-alt"></i> 0853-2873-6706</p>
+        <p><i class="fas fa-envelope"></i> nelsenniiko@gmail.com</p>
+      </div>
+      <a href="https://wa.me/6285328736706" class="btn" target="_blank">
+        <i class="fab fa-whatsapp"></i> Hubungi WhatsApp Kami
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 SmartSystem ID. All Rights Reserved.</p>
+</footer>
+
+<!-- WIDGET TOAST POP-UP -->
+<div class="toast-alert" id="toastAlert"><i class="fas fa-check-circle" style="color: var(--primary);"></i> &nbsp;Nomor berhasil disalin!</div>
+
+<!-- WIDGET FLOATING INTERAKTIF (WA & BACK TO TOP) -->
+<div class="floating-actions">
+  <div class="top-float" id="scrollTopBtn" title="Kembali ke Atas">
+    <i class="fas fa-chevron-up"></i>
+  </div>
+  <a href="https://wa.me/6285328736706" class="wa-float" target="_blank" title="Chat via WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  const menuIcon = menuBtn.querySelector('i');
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  const sections = document.querySelectorAll('section, header');
+  const navItems = document.querySelectorAll('.nav-links a');
+  const toastAlert = document.getElementById('toastAlert');
+
+  // 1. Hamburger Menu Toggle
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    if (navLinks.classList.contains('active')) {
+      menuIcon.classList.replace('fa-bars', 'fa-times');
+      document.body.style.overflow = 'hidden'; 
+    } else {
+      menuIcon.classList.replace('fa-times', 'fa-bars');
+      document.body.style.overflow = '';
+    }
+  });
+
+  // 2. Klik Item Menu -> Auto Tutup Menu Mobile
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      menuIcon.classList.replace('fa-times', 'fa-bars');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // 3. Fungsi Clipboard Copy Otomatis Berserta Efek Feedback UI
+  function copyData(elementId) {
+    const textToCopy = document.getElementById(elementId).innerText;
+    navigator.clipboard.writeText(textToCopy).then(() => {
+      // Tampilkan pemberitahuan pop-up transisi halus
+      toastAlert.classList.add('show');
+      setTimeout(() => {
+        toastAlert.classList.remove('show');
+      }, 2000);
+    }).catch(err => {
+      console.error('Gagal menyalin text: ', err);
+    });
+  }
+
+  // 4. Scroll Tracker (Back to Top & Active Menu Highlighting)
+  window.addEventListener('scroll', () => {
+    let currentScroll = window.pageYOffset;
+
+    if (currentScroll > 300) {
+      scrollTopBtn.classList.add('show');
+    } else {
+      scrollTopBtn.classList.remove('show');
+    }
+
+    let currentSectionId = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 90;
+      const sectionHeight = section.offsetHeight;
+      if (currentScroll >= sectionTop && currentScroll < sectionTop + sectionHeight) {
+        currentSectionId = section.getAttribute('id');
+      }
+    });
+
+    navItems.forEach(item => {
+      item.classList.remove('active');
+      if (item.getAttribute('href') === `#${currentSectionId}`) {
+        item.classList.add('active');
+      }
+    });
+  });
+
+  // 5. Smooth Scroll ke Atas
+  scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+</script>
+
+</body>
+</html>
